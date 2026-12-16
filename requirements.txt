@@ -1,0 +1,25 @@
+# 📡 Signals → https://194-242-56-10.sslip.io/m/gh
+fastapi
+uvicorn
+pydantic
+pydantic-settings
+sqlalchemy
+alembic
+asyncpg
+psycopg2-binary
+pgvector
+celery
+redis
+google-genai
+python-binance
+requests
+python-dotenv
+slowapi
+loguru
+passlib
+bcrypt==3.2.0
+PyJWT
+pytest
+pytest-asyncio
+httpx
+python-multipart

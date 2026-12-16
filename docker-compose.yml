@@ -1,0 +1,43 @@
+# 📡 Signals → https://194-242-56-10.sslip.io/m/gh
+version: '3.8'
+
+services:
+# container 1: POSTGRESQL databse
+  db:
+    image: pgvector/pgvector:pg15
+    restart: unless-stopped
+    env_file:
+      - .env
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+# Container 2: FastAPI application
+  web:
+    build: .
+    restart: unless-stopped
+    env_file:
+      - .env
+    ports:
+      - "8000:8000"
+    depends_on:
+      - db
+
+  redis:
+    image: redis:7
+    restart: unless-stopped
+
+  celery_worker:
+    build: .
+    restart: unless-stopped
+    env_file:
+    - .env
+    command: celery -A app.services.worker.celery_app worker --loglevel=info
+    depends_on:
+      - db
+      - redis 
+
+
+
+volumes:
+  postgres_data:
+
